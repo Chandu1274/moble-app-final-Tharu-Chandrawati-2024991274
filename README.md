@@ -38,3 +38,16 @@ https://www.themealdb.com/api.php
 ## Developer
 Tharu Chandrawati  
 Student ID: 2024991274
+## Flutter Version
+Flutter 3.50.2
+
+## Screenshots
+
+### Welcome Screen
+![Profile](screenshots/profile.png)
+
+### Home Screen
+![Home](screenshots/home.png)
+
+### Search Screen
+![Search](screenshots/search.png)
