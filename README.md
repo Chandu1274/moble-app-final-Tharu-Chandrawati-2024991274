@@ -1,17 +1,40 @@
-# recipe_explorer
+# Recipe Explorer
 
-A new Flutter project.
+**Student Name:** Tharu Chandrawati  
+**Student ID:** 2024991274  
+**Course:** Global IT Engineering  
+**Framework:** Flutter
 
-## Getting Started
+## About the Project
+Recipe Explorer is a Flutter application that helps users discover recipes, search for meals, view recipe details, and save their favorite meals.
 
-This project is a starting point for a Flutter application.
+## Main Features
+- Browse food categories.
+- View meals by category.
+- Search for recipes by name.
+- View meal details, ingredients, and cooking instructions.
+- Add and remove favorite recipes.
+- Save favorites using SharedPreferences.
+- Bottom navigation for Home, Search, and Favorites.
+- Loading and error handling.
 
-A few resources to get you started if this is your first Flutter project:
+## Technologies Used
+- Flutter
+- Dart
+- TheMealDB API
+- HTTP package
+- SharedPreferences
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## API
+https://www.themealdb.com/api.php
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## How to Run
+1. Install Flutter.
+2. Clone this repository.
+3. Open the project folder in VS Code.
+4. Run `flutter pub get`.
+5. Run `flutter run`.
+
+## Developer
+Tharu Chandrawati  
+Student ID: 2024991274
