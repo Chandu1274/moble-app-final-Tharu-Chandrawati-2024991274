@@ -22,25 +22,50 @@ class _SearchScreenState extends State<SearchScreen> {
   String error = '';
 
   Future<void> searchMeals() async {
-    if (controller.text.trim().isEmpty) return;
+    if (controller.text.trim().isEmpty) {
+      setState(() {
+        error = 'Please enter a recipe name.';
+        searched = false;
+        meals = [];
+      });
+      return;
+    }
 
     setState(() {
       isLoading = true;
       searched = true;
       error = '';
+      meals = [];
     });
 
     try {
-      meals = await api.searchMeals(controller.text.trim());
-    } catch (e) {
-      error = 'Something went wrong. Please try again.';
-    }
+      final results = await api.searchMeals(controller.text.trim());
 
-    if (mounted) {
+      if (!mounted) return;
+
       setState(() {
+        meals = results;
+        isLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        error = 'Something went wrong. Please try again.';
         isLoading = false;
       });
     }
+  }
+
+  void clearSearch() {
+    controller.clear();
+
+    setState(() {
+      meals = [];
+      searched = false;
+      error = '';
+      isLoading = false;
+    });
   }
 
   @override
@@ -65,25 +90,35 @@ class _SearchScreenState extends State<SearchScreen> {
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: IconButton(
                   icon: const Icon(Icons.clear),
-                  onPressed: () {
-                    controller.clear();
-                    setState(() {
-                      meals = [];
-                      searched = false;
-                      error = '';
-                    });
-                  },
+                  onPressed: clearSearch,
                 ),
                 border: const OutlineInputBorder(),
               ),
             ),
           ),
-          ElevatedButton(onPressed: searchMeals, child: const Text('Search')),
+
+          ElevatedButton(
+            onPressed: isLoading ? null : searchMeals,
+            child: const Text('Search'),
+          ),
+
           Expanded(
             child: isLoading
                 ? const Center(child: CircularProgressIndicator())
                 : error.isNotEmpty
-                ? Center(child: Text(error))
+                ? Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(error),
+                        const SizedBox(height: 12),
+                        ElevatedButton(
+                          onPressed: searchMeals,
+                          child: const Text('Retry'),
+                        ),
+                      ],
+                    ),
+                  )
                 : !searched
                 ? const Center(child: Text('Search for a recipe'))
                 : meals.isEmpty
@@ -92,6 +127,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     itemCount: meals.length,
                     itemBuilder: (context, index) {
                       final meal = meals[index];
+
                       return MealCard(
                         meal: meal,
                         onTap: () {
