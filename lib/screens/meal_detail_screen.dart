@@ -29,6 +29,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
 
   void loadFavorite() async {
     final favorites = await storage.getFavorites();
+
     if (mounted) {
       setState(() {
         isFavorite = favorites.contains(widget.mealId);
@@ -43,8 +44,16 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
       await storage.addFavorite(widget.mealId);
     }
 
+    if (mounted) {
+      setState(() {
+        isFavorite = !isFavorite;
+      });
+    }
+  }
+
+  void retryLoading() {
     setState(() {
-      isFavorite = !isFavorite;
+      meal = api.getMealDetails(widget.mealId);
     });
   }
 
@@ -72,7 +81,21 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
           }
 
           if (snapshot.hasError || !snapshot.hasData) {
-            return const Center(child: Text('Failed to load recipe.'));
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.error_outline, size: 50, color: Colors.red),
+                  const SizedBox(height: 12),
+                  const Text('Failed to load recipe.'),
+                  const SizedBox(height: 12),
+                  ElevatedButton(
+                    onPressed: retryLoading,
+                    child: const Text('Retry'),
+                  ),
+                ],
+              ),
+            );
           }
 
           final item = snapshot.data!;
@@ -87,8 +110,16 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                   width: double.infinity,
                   height: 220,
                   fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return const SizedBox(
+                      height: 220,
+                      child: Center(child: Icon(Icons.broken_image, size: 50)),
+                    );
+                  },
                 ),
+
                 const SizedBox(height: 16),
+
                 Text(
                   item.name,
                   style: const TextStyle(
@@ -96,26 +127,35 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
+
                 const SizedBox(height: 8),
+
                 Text('Category: ${item.category}'),
                 Text('Area: ${item.area}'),
+
                 const SizedBox(height: 20),
+
                 const Text(
                   'Ingredients',
                   style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
                 ),
+
                 ...item.ingredients.map(
                   (ingredient) => Padding(
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     child: Text('• $ingredient'),
                   ),
                 ),
+
                 const SizedBox(height: 20),
+
                 const Text(
                   'Instructions',
                   style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
                 ),
+
                 const SizedBox(height: 8),
+
                 Text(item.instructions),
               ],
             ),
