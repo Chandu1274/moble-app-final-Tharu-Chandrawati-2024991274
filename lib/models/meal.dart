@@ -22,9 +22,16 @@ class Meal {
 
     for (int i = 1; i <= 20; i++) {
       final ingredient = json['strIngredient$i'];
+      final measure = json['strMeasure$i'];
 
       if (ingredient != null && ingredient.toString().trim().isNotEmpty) {
-        items.add(ingredient.toString());
+        String quantity = measure?.toString().trim() ?? '';
+
+        items.add(
+          quantity.isNotEmpty
+              ? '${ingredient.toString().trim()} - $quantity'
+              : ingredient.toString().trim(),
+        );
       }
     }
 
