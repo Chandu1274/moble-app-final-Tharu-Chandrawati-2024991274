@@ -67,7 +67,19 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
           }
 
           if (snapshot.hasError) {
-            return const Center(child: Text('Could not load favorites.'));
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text('Could not load favorites.'),
+                  const SizedBox(height: 12),
+                  ElevatedButton(
+                    onPressed: refreshFavorites,
+                    child: const Text('Retry'),
+                  ),
+                ],
+              ),
+            );
           }
 
           final items = snapshot.data ?? [];
@@ -87,6 +99,13 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                   width: 60,
                   height: 60,
                   fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return const SizedBox(
+                      width: 60,
+                      height: 60,
+                      child: Icon(Icons.broken_image),
+                    );
+                  },
                 ),
                 title: Text(meal.name),
                 subtitle: Text(meal.category),
@@ -98,7 +117,10 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                       builder: (context) => MealDetailScreen(mealId: meal.id),
                     ),
                   );
-                  refreshFavorites();
+
+                  if (mounted) {
+                    refreshFavorites();
+                  }
                 },
               );
             },
